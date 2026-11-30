@@ -33,31 +33,34 @@ public final class Constants { // TODO: Replace -1 IDs with real values
         public static final int OPERATOR_CONTROLLER_PORT = 1;
     }
 
-    public static final class TurretConstants{
+    public final class TurretConstants{
         public static final class DeviceIDs {
             public static final int kMotorID = 28;
             public static final int kEncoderId = 29;
             public static final int kSideMotorID = -1;
         }
-        
-      public static final Transform2d OFFSET_WRT_CENTER_OF_ROBOT = new Transform2d(new Translation2d(-.1079, -.1824), new Rotation2d(0)); // .1778
-      public static final double ENCODER_MAGNET_OFFSET =  -0.155029296875;//0.134521484375;
 
-      //To find the ratios, divide if reduction, multiply if increase.
-      //Example, if all reductions, and 7.5 -> 7 -> 7 -> 7.5: 7.5/7/7/7.5
-      public static final double ROTOR_TO_SENSOR_RATIO = 52.5;//01632653; //42.552137677193921189;// 0.02350058198; //1 cycoidal, 1 7.5:1: 0.0625850 //Both Cycoidals: 0.001827990359168
-      public static final double SENSOR_TO_MECHANISM_RATIO = 0.711;// Non-Lantern: 0.4565217391 * 1.06; Cycoildal-Lanter: 0.311279 * 0.9849444
+        public static final Transform2d OFFSET_WRT_CENTER_OF_ROBOT = new Transform2d(new Translation2d(-.1079, -.1824), new Rotation2d(0)); // .1778
+        public static final double ENCODER_MAGNET_OFFSET = -0.046630859375;//0.134521484375; -0.3779296875;//
 
-      public static final double TURRET_OFFSET_TO_ZERO = 360;
-      public static final double TURRET_OFFSET_TO_TARGET = 0.25; // 1.25
+        //To find the ratios, divide if reduction, multiply if increase.
+        //Example, if all reductions, and 7.5 -> 7 -> 7 -> 7.5: 7.5/7/7/7.5
+        public static final double ROTOR_TO_SENSOR_RATIO = 52.5;//01632653; //42.552137677193921189;// 0.02350058198; //1 cycoidal, 1 7.5:1: 0.0625850 //Both Cycoidals: 0.001827990359168
+        public static final double SENSOR_TO_MECHANISM_RATIO = 0.921;
 
-      public static final double TOTAL_ROTATION_DEGREES = 180; //320
-      public static final double TOTAL_ROTATION_RADIANS = Math.toRadians(TOTAL_ROTATION_DEGREES);
-      
-      public static final double DEGREE_CHANGE_PER_MOTOR_REVOLUTION = 6.857142857; //2.24;
-      public static final double ABS_ENCDR_POS_TO_ANGLE = 360;
+        public static final double TURRET_OFFSET_TO_ZERO = 360;
+        public static final double TURRET_OFFSET_TO_TARGET = 90; // 0.25; // 1.25 // -66.3
+
+        public static final double TOTAL_ROTATION_DEGREES = 355; //320
+        public static final double TOTAL_ROTATION_RADIANS = Math.toRadians(TOTAL_ROTATION_DEGREES);
+
+        public static final double DEGREE_CHANGE_PER_MOTOR_REVOLUTION = 6.857142857; //2.24;
+        // public static final double DEGREE_CHANGE_PER_MOTOR_ROTATION = 360; //2.24;
+        public static final double DEGREE_CHANGE_PER_MOTOR_ROTATION = 360/(SENSOR_TO_MECHANISM_RATIO*52.5); //2.24;
+        public static final double ABS_ENCDR_POS_TO_ANGLE = 360;
 
     }
+
 
     public static final class TransferConstants {
         public static final class DeviceIDs {

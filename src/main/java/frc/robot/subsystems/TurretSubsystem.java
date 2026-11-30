@@ -76,8 +76,8 @@ public class TurretSubsystem extends SubsystemBase {
     // ========================= Configuration =========================
     
     // Physical limits (degrees) - degree° total range depends on the constant
-    private static final double MIN_ANGLE_DEG = -90;//-(TurretConstants.TOTAL_ROTATION_DEGREES / 2);
-    private static final double MAX_ANGLE_DEG = 180;//(TurretConstants.TOTAL_ROTATION_DEGREES / 2);
+    private static final double MIN_ANGLE_DEG = -(TurretConstants.TOTAL_ROTATION_DEGREES / 2);
+    private static final double MAX_ANGLE_DEG = 175;
     
     // Conversion constants
     private final double angleOffsetToZero = TurretConstants.TURRET_OFFSET_TO_ZERO;
@@ -327,8 +327,8 @@ public class TurretSubsystem extends SubsystemBase {
         // cachedAngleDeg = turretMotor.getPosition().getValueAsDouble() / TurretConstants.ROTOR_TO_SENSOR_RATIO * TurretConstants.DEGREE_CHANGE_PER_MOTOR_REVOLUTION + turretOffset;
         cachedAngleDeg = turretEncoder.getAbsolutePosition().getValueAsDouble() / TurretConstants.SENSOR_TO_MECHANISM_RATIO * encoderToAngleMultiplier + turretOffset;
         cachedMotorVelocity = turretMotor.getVelocity().getValueAsDouble();
-
-        if (Math.abs(turretMotor.getPosition().getValueAsDouble()) > (MAX_ANGLE_DEG + 5) / TurretConstants.ABS_ENCDR_POS_TO_ANGLE) {//&& CoordinationSubsystem.getInstance().getCurrentAbsoluteState() == AbsoluteStates.TRENCH) { //TODO: ADD BACK
+        
+        if (turretMotor.getPosition().getValueAsDouble() > (MAX_ANGLE_DEG + 5) / TurretConstants.ABS_ENCDR_POS_TO_ANGLE || turretMotor.getPosition().getValueAsDouble() < (MIN_ANGLE_DEG - 5) / TurretConstants.ABS_ENCDR_POS_TO_ANGLE) {//&& CoordinationSubsystem.getInstance().getCurrentAbsoluteState() == AbsoluteStates.TRENCH) { //TODO: ADD BACK
             goodToMove = false;
         } else {
             goodToMove = true;
@@ -1123,9 +1123,9 @@ public class TurretSubsystem extends SubsystemBase {
      * 
      * @param toleranceDeg Allowable error in degrees
      * @return true if within tolerance
-     */
+     */    
     public boolean isAtProfiledGoal(double toleranceDeg) {
-        if ((Math.abs(Math.abs(profiledSetpointDeg) - MAX_ANGLE_DEG) < 0.5))
+        if ((Math.abs(profiledSetpointDeg - MAX_ANGLE_DEG) < 0.5) || (Math.abs(profiledSetpointDeg + MIN_ANGLE_DEG) < 0.5))
             return false;
 
         double error = Math.abs(cachedAngleDeg - profiledSetpointDeg);
