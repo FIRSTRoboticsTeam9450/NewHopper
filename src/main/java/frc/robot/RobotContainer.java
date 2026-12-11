@@ -87,7 +87,7 @@ public class RobotContainer {
 
     public static boolean slewMode = false;
 
-    public static double maxSpeed = DEFAULT_MAX_SPEED * 1;
+    public static double maxSpeed = DEFAULT_MAX_SPEED * 0.15;
     public static double maxAngularRate = DEFAULT_MAX_ANGULAR_RATE * 0.2812;
     
     private final SwerveRequest.FieldCentric drive = new SwerveRequest.FieldCentric()
@@ -174,55 +174,55 @@ public class RobotContainer {
         drivetrain.registerTelemetry(logger::telemeterize);
         
 
-        /* ========== DRIVER KEYBINDS ========== */
-        // Normal
-        DRIVER.rightTrigger().onTrue(coordSub.setFireCommand(true).alongWith(coordSub.setForceTrenchCommand(false)))
-                            .onFalse(coordSub.setFireCommand(false).alongWith(coordSub.setForceTrenchCommand(true)));
-        // DRIVER.rightBumper().onTrue(coordSub.setForceTrenchCommand());
-        DRIVER.leftBumper().onTrue(coordSub.setFastAgitate(true))
-                            .onFalse(coordSub.setFastAgitate(false));
-        DRIVER.leftTrigger().onTrue(coordSub.setIntakeCommand(true))
-                            .onFalse(coordSub.setIntakeCommand(false));
-        DRIVER.rightBumper().onTrue(coordSub.setRejectingCommand(true))
-                            .onFalse(coordSub.setRejectingCommand(false));
-        DRIVER.a().whileTrue(new DriveBrakeCommand(drivetrain));
+        // /* ========== DRIVER KEYBINDS ========== */
+        // // Normal
+        // DRIVER.rightTrigger().onTrue(coordSub.setFireCommand(true).alongWith(coordSub.setForceTrenchCommand(false)))
+        //                     .onFalse(coordSub.setFireCommand(false).alongWith(coordSub.setForceTrenchCommand(true)));
+        // // DRIVER.rightBumper().onTrue(coordSub.setForceTrenchCommand());
+        // DRIVER.leftBumper().onTrue(coordSub.setFastAgitate(true))
+        //                     .onFalse(coordSub.setFastAgitate(false));
+        // DRIVER.leftTrigger().onTrue(coordSub.setIntakeCommand(true))
+        //                     .onFalse(coordSub.setIntakeCommand(false));
+        // DRIVER.rightBumper().onTrue(coordSub.setRejectingCommand(true))
+        //                     .onFalse(coordSub.setRejectingCommand(false));
+        // DRIVER.a().whileTrue(new DriveBrakeCommand(drivetrain));
 
-        // No SysID
-        if (!enableSysIdKeybinds) {
-        }
+        // // No SysID
+        // if (!enableSysIdKeybinds) {
+        // }
         
         
 
-        /* ========== OPERATOR KEYBINDS ========== */
-        // Normal
+        // /* ========== OPERATOR KEYBINDS ========== */
+        // // Normal
+        // // OPERATOR.rightTrigger().onTrue(coordSub.setAgitate(true))
+        // //                     .onFalse(coordSub.setAgitate(false));
+        // OPERATOR.rightBumper().onTrue(coordSub.increaseManualAdjust());
+        // OPERATOR.leftBumper().onTrue(coordSub.decreaseManualAdjust());
+        // OPERATOR.leftStick().onTrue(new InstantCommand(() -> shooterSub.addManualVelocityShift(-5)));
+        // OPERATOR.rightStick().onTrue(new InstantCommand(() -> shooterSub.addManualVelocityShift(5)));
+        // OPERATOR.y().onTrue(coordSub.setManualTurret(true))
+        //             .onFalse(coordSub.setManualTurret(false));
+        // OPERATOR.a().onTrue(coordSub.resetManualAdjust());
+        // OPERATOR.povUp().onTrue(new InstantCommand(() -> visionSub.setOverrideSpeed(true)))
+        // .onFalse(new InstantCommand(() -> visionSub.setOverrideSpeed(false)));
+        // OPERATOR.b().and(OPERATOR.x()).and(OPERATOR.y()).onTrue(coordSub.setStateCommand(AbsoluteStates.INIT, true));
+        // OPERATOR.leftTrigger().onTrue(coordSub.setIntakeOut());
+        // OPERATOR.povDown()
+        //     .onTrue(visionSub.setOperatorOverrideVisionTrustCommand(true))
+        //     .onFalse(visionSub.setOperatorOverrideVisionTrustCommand(false));
+        
         // OPERATOR.rightTrigger().onTrue(coordSub.setAgitate(true))
         //                     .onFalse(coordSub.setAgitate(false));
-        OPERATOR.rightBumper().onTrue(coordSub.increaseManualAdjust());
-        OPERATOR.leftBumper().onTrue(coordSub.decreaseManualAdjust());
-        OPERATOR.leftStick().onTrue(new InstantCommand(() -> shooterSub.addManualVelocityShift(-5)));
-        OPERATOR.rightStick().onTrue(new InstantCommand(() -> shooterSub.addManualVelocityShift(5)));
-        OPERATOR.y().onTrue(coordSub.setManualTurret(true))
-                    .onFalse(coordSub.setManualTurret(false));
-        OPERATOR.a().onTrue(coordSub.resetManualAdjust());
-        OPERATOR.povUp().onTrue(new InstantCommand(() -> visionSub.setOverrideSpeed(true)))
-        .onFalse(new InstantCommand(() -> visionSub.setOverrideSpeed(false)));
-        OPERATOR.b().and(OPERATOR.x()).and(OPERATOR.y()).onTrue(coordSub.setStateCommand(AbsoluteStates.INIT, true));
-        OPERATOR.leftTrigger().onTrue(coordSub.setIntakeOut());
-        OPERATOR.povDown()
-            .onTrue(visionSub.setOperatorOverrideVisionTrustCommand(true))
-            .onFalse(visionSub.setOperatorOverrideVisionTrustCommand(false));
-        
-        OPERATOR.rightTrigger().onTrue(coordSub.setAgitate(true))
-                            .onFalse(coordSub.setAgitate(false));
-        OPERATOR.povUp()
-            .onTrue(coordSub.setSlowTransfer(true))
-            .onFalse(coordSub.setSlowTransfer(false));
-        OPERATOR.povRight()
-            .onTrue(coordSub.setAutoAgitateOff(true))
-            .onFalse(coordSub.setAutoAgitateOff(false));
-        // No SysID
-        if (!enableSysIdKeybinds) {
-        }
+        // OPERATOR.povUp()
+        //     .onTrue(coordSub.setSlowTransfer(true))
+        //     .onFalse(coordSub.setSlowTransfer(false));
+        // OPERATOR.povRight()
+        //     .onTrue(coordSub.setAutoAgitateOff(true))
+        //     .onFalse(coordSub.setAutoAgitateOff(false));
+        // // No SysID
+        // if (!enableSysIdKeybinds) {
+        // }
         
 
         /* ========== TESTING KEYBINDS ========== */
@@ -248,25 +248,25 @@ public class RobotContainer {
         // ));
 
         /** EVERYTHING ON DRIVER */
-        // DRIVER.leftTrigger().onTrue(coordSub.setIntakeCommand());
-        // DRIVER.x().onTrue(coordSub.decreaseManualAdjust());
-        // DRIVER.b().onTrue(coordSub.increaseManualAdjust());
-        // DRIVER.a().onTrue(coordSub.resetManualAdjust());
-        // DRIVER.leftStick().onTrue(coordSub.setManualTurret(false));
-        // DRIVER.leftStick().onFalse(coordSub.setManualTurret(true));
-        // DRIVER.povUp().onTrue(new InstantCommand(shooterSub::addManualHoodShift));
-        // DRIVER.povDown().onTrue(new InstantCommand(shooterSub::subtractManualHoodShift));
-        // DRIVER.povLeft().onTrue(new InstantCommand(shooterSub::resetManualHoodShift));
-        // DRIVER.povRight().onTrue(coordSub.setStateCommand(AbsoluteStates.INIT, true));
-        // DRIVER.rightBumper().onTrue(coordSub.setAgitate());
-        // DRIVER.rightStick().onTrue(coordSub.setForceTrenchCommand());
-        // DRIVER.rightTrigger().onTrue(coordSub.setFireCommand());
-        // DRIVER.leftBumper().onTrue(coordSub.setRejectingCommand(true));
-        // DRIVER.leftBumper().onFalse(coordSub.setRejectingCommand(false));
+        DRIVER.leftTrigger().onTrue(coordSub.setIntakeCommand());
+        DRIVER.x().onTrue(new InstantCommand(() -> turretSub.increaseManualAdjust()));
+        DRIVER.b().onTrue(new InstantCommand(() -> turretSub.decreaseManualAdjust()));
+        DRIVER.a().onTrue(new InstantCommand(() -> turretSub.resetManualAdjust()));
+        DRIVER.povLeft().onTrue(new InstantCommand(() -> shooterSub.addManualVelocityShift(-5)));
+        DRIVER.povRight().onTrue(new InstantCommand(() -> shooterSub.addManualVelocityShift(5)));
+        DRIVER.povUp().onTrue(new InstantCommand(shooterSub::addManualHoodShift));
+        DRIVER.povDown().onTrue(new InstantCommand(shooterSub::subtractManualHoodShift));
+        DRIVER.leftStick().onTrue(new InstantCommand(shooterSub::resetManualHoodShift));
+        DRIVER.rightStick().onTrue(new InstantCommand(intakeSub::setDeployPosAt18));
+        DRIVER.rightBumper().onTrue(coordSub.setFastAgitate());
+        DRIVER.rightTrigger().onTrue(coordSub.setFireCommand(true))
+                            .onFalse(coordSub.setFireCommand(false));
+        DRIVER.leftBumper().onTrue(coordSub.setRejectingCommand(true))
+                        .onFalse(coordSub.setRejectingCommand(false));
 
         // DRIVER.povLeft().onTrue(shooterSub.setAngleState(AngleState.STORING));
         // DRIVER.povRight().onTrue(shooterSub.setAngleState(AngleState.MANUAL));
-        // DRIVER.b().onTrue(new InstantCommand(() -> shooterSub.zeroEncoder()).ignoringDisable(true));
+        DRIVER.b().onTrue(new InstantCommand(() -> shooterSub.zeroEncoder()).ignoringDisable(true));
     }
 
     private static double getRotation(double joyY, double joyX) {

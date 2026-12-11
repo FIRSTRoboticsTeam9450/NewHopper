@@ -45,7 +45,7 @@ public class IntakeSubsystem extends SubsystemBase {
         OFF
     }
 
-    private DeployState deployState = DeployState.ZEROING;
+    private DeployState deployState = DeployState.DEPLOY;//DeployState.ZEROING;
     private IntakeState intakeState = IntakeState.IDLE;
 
     private double speedIntakeIntake = 10; // Volts // TODO: Intake speed
@@ -151,11 +151,11 @@ public class IntakeSubsystem extends SubsystemBase {
     @Override
     public void periodic() {
         //applyState();
-        if(!isZeroingDone){
-            deployState = DeployState.ZEROING;
-            isZeroingDone = isZeroingDone();
-            zeroingCount++;
-        }
+        // if(!isZeroingDone){
+        //     deployState = DeployState.ZEROING;
+        //     isZeroingDone = isZeroingDone();
+        //     zeroingCount++;
+        // }
 
         applyState();
         publishLogs();
@@ -170,7 +170,7 @@ public class IntakeSubsystem extends SubsystemBase {
                 zeroingCount = 0;
                 deployState = DeployState.DEPLOY;
                 isZeroingDone = true;
-                RobotContainer.coordSub.setState(AbsoluteStates.TRENCH, false);
+                RobotContainer.coordSub.setState(AbsoluteStates.PREPARING_FOR_SHOOTING, false);
                 return true;
             }
         }
@@ -433,6 +433,11 @@ public class IntakeSubsystem extends SubsystemBase {
 
     public void setIntakeState(IntakeState state) {
         intakeState = state;
+    }
+
+    public void setDeployPosAt18() {
+        System.out.println("DO IT WHAT");
+        deployMotor.setPosition(18);
     }
 
     public InstantCommand setAngleStateCommand(DeployState state) {

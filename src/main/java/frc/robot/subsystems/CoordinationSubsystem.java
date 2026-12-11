@@ -45,9 +45,9 @@ public class CoordinationSubsystem extends SubsystemBase {
     private boolean previousGoodToShoot = goodToFire();
     private boolean previousDriverAllowingShooting = getdriverAllowingShooting();
     private boolean previousRejecting = rejecting;
-    private boolean previousLaser = hasLotsOfFuel();
+    // private boolean previousLaser = hasLotsOfFuel();
     // private boolean previousBump = onBump();
-    private boolean continueAgitating = false;
+    private boolean continueAgitating = true;
 
     private boolean isIntaking = false;
     private boolean shiftingTurret = false;
@@ -73,7 +73,7 @@ public class CoordinationSubsystem extends SubsystemBase {
 
     private void applyZone() {
         if(currentZone != previousZone || update || previousGoodToShoot != goodToFire() || previousDriverAllowingShooting != getdriverAllowingShooting()
-        || previousRejecting != rejecting || previousLaser != hasLotsOfFuel()) { // || previousBump != onBump()) {
+        || previousRejecting != rejecting) { // || previousLaser != hasLotsOfFuel()) { // || previousBump != onBump()) {
             // if(currentZone == ZoneState.SHOOTING_ZONE && previousZone == ZoneState.FERRY_ZONE_BOTTOM) {
             //     turretBumpAngle = -159.0;
             // }
@@ -86,7 +86,7 @@ public class CoordinationSubsystem extends SubsystemBase {
             previousGoodToShoot = goodToFire();
             previousDriverAllowingShooting = getdriverAllowingShooting();
             previousRejecting = rejecting;
-            previousLaser = hasLotsOfFuel();
+            // previousLaser = hasLotsOfFuel();
             // previousBump = onBump();
 
             switch (currentZone) {
@@ -94,7 +94,7 @@ public class CoordinationSubsystem extends SubsystemBase {
                     if(getdriverAllowingShooting()) {
                         setState(AbsoluteStates.SHOOTING, false);
                     } else {
-                        setState(AbsoluteStates.TRENCH, false);
+                        setState(AbsoluteStates.PREPARING_FOR_SHOOTING, false);
                     }
                     break;
 
@@ -150,22 +150,26 @@ public class CoordinationSubsystem extends SubsystemBase {
         if(isAgitate) {
             intakeDeployState = DeployState.AGITATE;
         }
+        if(isIntaking) {
+            intakeDeployState = DeployState.DEPLOY;
+            intakeWheelState = IntakeState.INTAKE;
+        }
         switch(currentState) {
             case INIT:
                 turretState = TurretState.INIT;
                 shooterVelocState = ShooterState.NOT_SHOOTING;
                 shooterHoodState = AngleState.ZEROING;
-                intakeDeployState = DeployState.ZEROING;
+                // intakeDeployState = DeployState.ZEROING;
                 // justZeroed = false;
                 break;
             case PREPARING_FOR_SHOOTING:
                 if (onBump()) turretState = TurretState.BUMP;
                 else turretState = TurretState.AIMING;
-                shooterHoodState = AngleState.AIMING;
+                shooterHoodState = AngleState.MANUAL;
                 shooterVelocState = ShooterState.SHOOTING;
                 break;
             case SHOOTING:
-                shooterHoodState = AngleState.AIMING;
+                shooterHoodState = AngleState.MANUAL;
                 if (onBump()) turretState = TurretState.BUMP;
                 else turretState = TurretState.AIMING;
                 shooterVelocState = ShooterState.SHOOTING;
@@ -174,16 +178,17 @@ public class CoordinationSubsystem extends SubsystemBase {
                     transferState = TransferState.TRANSFER;
                     rampState = RampState.TRANSFER;
                     sidesweepState = SidesweeperState.TRANSFER;
-                    if(!isAutoAgitateOff) {
-                        if (hasLotsOfFuel() && !continueAgitating) {
-                            intakeDeployState = DeployState.DEPLOY;
-                        }
-                        else {
-                            intakeDeployState = DeployState.AGITATE_FAST;
-                            continueAgitating = true;
+                    // if(!isAutoAgitateOff) {
+                    //     if (!continueAgitating) {
+                    //         intakeDeployState = DeployState.DEPLOY;
+                    //     }
+                    //     else {
+                    //         intakeDeployState = DeployState.AGITATE_FAST;
+                    //         continueAgitating = true;
                             
-                        }
-                    }
+                    //     }
+                    // }
+                    intakeDeployState = DeployState.AGITATE;
                     if(isSlowTransfer) {
                         transferState = TransferState.SLOW_TRANSFER;
                     }
@@ -207,10 +212,6 @@ public class CoordinationSubsystem extends SubsystemBase {
         }
         if(isFastAgitate) {
             intakeDeployState = DeployState.AGITATE_FAST;
-        }
-        if(isIntaking) {
-            intakeDeployState = DeployState.DEPLOY;
-            intakeWheelState = IntakeState.INTAKE;
         }
         if (rejecting) {
             rampState = RampState.EJECT;
@@ -261,9 +262,9 @@ public class CoordinationSubsystem extends SubsystemBase {
         return zeroingDone;
     }
 
-    public boolean hasLotsOfFuel() {
-        return RobotContainer.transferSub.canSeeFuel();
-    }
+    // public boolean hasLotsOfFuel() {
+    //     return RobotContainer.transferSub.canSeeFuel();
+    // }
 
     public boolean onBump() {
         return false;
@@ -284,12 +285,12 @@ public class CoordinationSubsystem extends SubsystemBase {
     }
 
     public boolean areShooterAndTurretReady() {
-        return (isShooterReady() && isTurretReady());
+        return true;//(isShooterReady() && isTurretReady());
     }
 
     public boolean goodToFire() {
         // return driverAllowingShooting;
-        return (driverAllowingShooting && areShooterAndTurretReady());
+        return (driverAllowingShooting);// && areShooterAndTurretReady());
     }
 
     public Command setFireCommand() {
@@ -384,9 +385,9 @@ public class CoordinationSubsystem extends SubsystemBase {
         if(currentState != AbsoluteStates.INIT && state == AbsoluteStates.INIT) {
             justZeroed = true;
         }
-        if(currentState != AbsoluteStates.SHOOTING && state == AbsoluteStates.SHOOTING) {
-            continueAgitating = false;
-        }
+        // if(currentState != AbsoluteStates.SHOOTING && state == AbsoluteStates.SHOOTING) {
+        //     continueAgitating = false;
+        // }
         applyState();
     }
 

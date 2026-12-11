@@ -80,8 +80,8 @@ public class TurretSubsystem extends SubsystemBase {
     // Physical limits (degrees) - degree° total range depends on the constant
     // private static final double MIN_ANGLE_DEG = -(TurretConstants.TOTAL_ROTATION_DEGREES / 2);
     // private static final double MAX_ANGLE_DEG = (TurretConstants.TOTAL_ROTATION_DEGREES / 2);
-    private static final double MIN_ANGLE_DEG = -(TurretConstants.TOTAL_ROTATION_DEGREES / 2);
-    private static final double MAX_ANGLE_DEG = 175;
+    private static final double MIN_ANGLE_DEG = -37;//-156; //(TurretConstants.TOTAL_ROTATION_DEGREES / 2);
+    private static final double MAX_ANGLE_DEG = 37;//119;
 
     // Conversion constants
     private final double angleOffsetToZero = TurretConstants.TURRET_OFFSET_TO_ZERO;
@@ -257,7 +257,7 @@ public class TurretSubsystem extends SubsystemBase {
         CANcoderConfiguration encoderConfig = new CANcoderConfiguration();
 
         encoderConfig.MagnetSensor.AbsoluteSensorDiscontinuityPoint = 0.5;
-        encoderConfig.MagnetSensor.SensorDirection = SensorDirectionValue.Clockwise_Positive;
+        encoderConfig.MagnetSensor.SensorDirection = SensorDirectionValue.CounterClockwise_Positive;
         encoderConfig.MagnetSensor.MagnetOffset = TurretConstants.ENCODER_MAGNET_OFFSET;
 
         turretEncoder.getConfigurator().apply(encoderConfig);
@@ -614,7 +614,8 @@ public class TurretSubsystem extends SubsystemBase {
                     //     velocityLimiter.calculate(Math.toRadians(robotRelativeTargetAngleDeg)) //used to be robotRelativeTargetAngle
                     // );
 
-                    profiledSetpointDeg = robotRelativeTargetAngleDeg;
+                    // profiledSetpointDeg = robotRelativeTargetAngleDeg;
+                    profiledSetpointDeg = 0;
 
                     if(useManualAdjust) {
                         profiledSetpointDeg += manualShift;

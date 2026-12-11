@@ -57,14 +57,14 @@ public class ShooterSubsystem extends SubsystemBase {
     }
 
     private AngleState currentAngleState = AngleState.ZEROING;
-    private ShooterState currentShooterState = ShooterState.SHOOTING;
+    private ShooterState currentShooterState = ShooterState.MANUAL;
 
     private double targetHoodHeight = 0;
     private double targetHoodAngleOverride = 0;
     private double targetShooterVeloc = 0;
 
-    private double hoodAngleMax = 7.5; //old: 14.3
-    private double hoodAngleMin = 0; //old: 3.5
+    private double hoodAngleMax = 7.2; //old: 14.3
+    private double hoodAngleMin = 1; //old: 3.5
     private double hoodFerryMotorRev = 7.35;
     private double degreesPerRev = ShooterConstants.HoodConstants.degreesPerMotorRev;
     private double degreesToZero = 15;
@@ -338,21 +338,21 @@ public class ShooterSubsystem extends SubsystemBase {
     }
 
     public boolean autoZeroing() {
-        if(!DriverStation.isAutonomousEnabled()) {
-            if(Math.abs(angleMotor.getMotorVoltage().getValueAsDouble()) > 0.4 && Math.abs(angleMotor.getVelocity().getValueAsDouble()) < 0.05) {
-                angleMotor.setPosition(0);
-                angleMotor.setVoltage(0);
-                setState(currentShooterState, AngleState.STORING);
-                return true;
-            }
-        }
-        else {
+        // if(!DriverStation.isAutonomousEnabled()) {
+        //     if(Math.abs(angleMotor.getMotorVoltage().getValueAsDouble()) > 0.4 && Math.abs(angleMotor.getVelocity().getValueAsDouble()) < 0.05) {
+        //         angleMotor.setPosition(0);
+        //         angleMotor.setVoltage(0);
+        //         setState(currentShooterState, AngleState.MANUAL);
+        //         return true;
+        //     }
+        // }
+        // else {
             angleMotor.setPosition(0);
-            setState(currentShooterState, AngleState.STORING);
-            RobotContainer.coordSub.setState(AbsoluteStates.TRENCH, false);
+            setState(currentShooterState, AngleState.MANUAL);
+            // RobotContainer.coordSub.setState(AbsoluteStates.TRENCH, false);
             return true;
-        }
-        return false; // TODO CHANGE BACK TO FALSE
+        // }
+        // return false; // TODO CHANGE BACK TO FALSE
     }
 
     public void zeroEncoder() {
@@ -449,7 +449,7 @@ public class ShooterSubsystem extends SubsystemBase {
                 shooterLeftMotor.setControl(outtakeVRequest.withVelocity(-10));
                 break;
             case MANUAL:
-                shooterLeftMotor.setVoltage(MathUtil.clamp(manualShift, 0, 12));
+                shooterLeftMotor.setControl(outtakeVRequest.withVelocity(35 + manualShift));//MathUtil.clamp(manualShift, 0, 12));
 
             default:
                 break;
@@ -460,12 +460,12 @@ public class ShooterSubsystem extends SubsystemBase {
                     // angleMotor.setVoltage(-0.6);
                 // } else {
                 // }
-                if(!DriverStation.isAutonomousEnabled()) {
-                    angleMotor.setControl(new VoltageOut(-0.60));
-                }
-                else {
+                // if(!DriverStation.isAutonomousEnabled()) {
+                //     angleMotor.setControl(new VoltageOut(-0.60));
+                // }
+                // else {
                     angleMotor.setControl(new VoltageOut(0));
-                }
+                // }
 
                 break;
 
@@ -484,8 +484,8 @@ public class ShooterSubsystem extends SubsystemBase {
                 angleMotor.setControl(hoodMMRequest.withPosition(targetAngle).withSlot(slotNum));
                 break;
             case MANUAL:
-                targetHoodHeight = manualHoodSetpoint + manualHoodShift;
-                angleMotor.setControl(hoodMMRequest.withPosition(manualHoodSetpoint + manualHoodShift).withSlot(slotNum));
+                targetHoodHeight = MathUtil.clamp(manualHoodSetpoint + manualHoodShift, hoodAngleMin, hoodAngleMax);
+                angleMotor.setControl(hoodMMRequest.withPosition(targetHoodHeight).withSlot(slotNum));
 
             default:
                 break;
